@@ -1,0 +1,32 @@
+{
+  "target": 650.0,
+  "last_check": "2026-07-14",
+  "models": {
+    "DW735X": {
+      "label": "DW735X (New)",
+      "description": "13\" planer + infeed/outfeed tables + extra knives",
+      "retailers": [
+        { "retailer": "Home Depot", "price": 699.0, "status": "verified", "verified_date": "2026-07-14", "url": "https://www.homedepot.com", "note": null },
+        { "retailer": "Rockler", "price": 749.0, "status": "verified", "verified_date": "2026-07-14", "url": "https://www.rockler.com", "note": "Bundle with mobile stand — different SKU" },
+        { "retailer": "Ace Hardware", "price": 859.0, "status": "verified", "verified_date": "2026-07-14", "url": "https://www.acehardware.com", "note": null },
+        { "retailer": "Toolup", "price": 859.0, "status": "verified", "verified_date": "2026-07-14", "url": "https://www.toolup.com", "note": null },
+        { "retailer": "MSC Direct", "price": 1049.91, "status": "verified", "verified_date": "2026-07-14", "url": "https://www.mscdirect.com", "note": null },
+        { "retailer": "Acme Tools", "price": null, "status": "map_hidden", "verified_date": "2026-07-14", "url": "https://www.acmetools.com", "note": "Price hidden until cart — MAP policy" },
+        { "retailer": "Amazon", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.amazon.com", "note": null },
+        { "retailer": "Northern Tool", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.northerntool.com", "note": null },
+        { "retailer": "Fastenal", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.fastenal.com", "note": null },
+        { "retailer": "Grizzly", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.grizzly.com", "note": null },
+        { "retailer": "Max Tool", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.maxtool.com", "note": null }
+      ]
+    },
+    "DW735R": {
+      "label": "DW735R (Factory Reconditioned)",
+      "description": "13\" planer, factory reconditioned",
+      "retailers": [
+        { "retailer": "CPO Outlets", "price": 707.99, "status": "verified", "verified_date": "2026-07-14", "url": "https://www.cpooutlets.com", "note": null },
+        { "retailer": "Amazon (Renewed)", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.amazon.com", "note": null },
+        { "retailer": "eBay (Certified Refurbished)", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.ebay.com", "note": null }
+      ]
+    }
+  }
+}

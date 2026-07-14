@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>DW735 Price Tracker — Target $650</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#131311;
+    --panel:#1c1c19;
+    --panel-2:#222220;
+    --line:#33332e;
+    --ink:#efeee8;
+    --muted:#9c9b91;
+    --dim:#6f6e66;
+    --yellow:#febd17;
+    --yellow-dim:#8a6a10;
+    --hit:#5fce8a;
+    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --disp:'Barlow Condensed','Arial Narrow',sans-serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;padding:0 14px 48px}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto}
+
+  /* Masthead */
+  header{padding:22px 0 0}
+  .hazard{height:8px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 12px,#161613 12px 24px);border-radius:2px}
+  h1{font-family:var(--disp);font-weight:700;font-size:34px;letter-spacing:.5px;text-transform:uppercase;margin-top:14px;line-height:1.05}
+  h1 .y{color:var(--yellow)}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .sub b{color:var(--ink);font-weight:600}
+
+  /* Banner */
+  .banner{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:8px;padding:12px 14px;font-size:13.5px;color:var(--muted)}
+  .banner strong{color:var(--yellow);font-family:var(--mono);font-weight:600}
+  #alertBanner{display:none;margin-top:12px;background:#12271b;border:1px solid #2c5c40;border-left:4px solid var(--hit);border-radius:8px;padding:12px 14px;font-size:14px;color:#c9ecd7}
+
+  /* Summary cards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 12px 10px}
+  .card .k{font-family:var(--disp);font-weight:600;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim)}
+  .card .v{font-family:var(--mono);font-weight:600;font-size:22px;margin-top:6px;font-variant-numeric:tabular-nums}
+  .card .v.y{color:var(--yellow)}
+  .card .d{font-size:12px;color:var(--muted);margin-top:3px;font-family:var(--mono)}
+  .card .d.hit{color:var(--hit)}
+
+  /* Historical lows */
+  .lows{margin-top:16px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .lows h2{font-family:var(--disp);font-weight:600;font-size:15px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+  .lows .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:13px}
+  .lows .row:first-of-type{border-top:none}
+  .lows .m{color:var(--muted)}
+  .lows .p{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lows .p b{color:var(--ink);font-weight:600}
+
+  /* Model sections */
+  section{margin-top:26px}
+  section h2{font-family:var(--disp);font-weight:700;font-size:24px;letter-spacing:.5px;text-transform:uppercase}
+  section .desc{color:var(--muted);font-size:13px;margin:2px 0 10px}
+  .thead{display:grid;grid-template-columns:1.2fr 74px 88px 92px;gap:8px;padding:0 12px 6px;font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim)}
+  .r{display:grid;grid-template-columns:1.2fr 74px 88px 92px;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:6px}
+  .r .name{font-size:14px;font-weight:500;min-width:0}
+  .r .name a{text-decoration:none;border-bottom:1px solid var(--line)}
+  .r .name .note{display:block;font-size:11.5px;color:var(--yellow-dim);margin-top:2px}
+  .r .price,.r .delta{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:14px;text-align:right;white-space:nowrap}
+  .r .price.na,.r .delta.na{color:var(--dim)}
+  .r .delta.hit{color:var(--hit);font-weight:600}
+  .r .status{text-align:right}
+  .tag{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:3px 7px;border-radius:4px;white-space:nowrap}
+  .tag.ok{background:#2b2513;color:var(--yellow);border:1px solid #4d4014}
+  .tag.no{background:#242422;color:var(--dim);border:1px solid var(--line)}
+  .tag.map{background:#26201c;color:#c79a6b;border:1px solid #4a3a28}
+  .tag .dt{display:block;color:var(--dim);font-size:10px;margin-top:1px}
+
+  /* Gap bar — distance above $650 target */
+  .gap{grid-column:1/-1;height:4px;border-radius:2px;background:#242421;overflow:hidden;margin-top:2px}
+  .gap i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow),var(--yellow-dim))}
+  .gap i.hit{background:var(--hit)}
+
+  footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--dim)}
+  footer p+p{margin-top:8px}
+  #err{display:none;margin-top:16px;background:#2a1a17;border:1px solid #5a352e;border-radius:8px;padding:12px 14px;font-size:13.5px;color:#e0b0a5}
+
+  @media (max-width:430px){
+    .thead{grid-template-columns:1fr 66px 76px 84px;font-size:11px}
+    .r{grid-template-columns:1fr 66px 76px 84px}
+    .r .price,.r .delta{font-size:13px}
+    h1{font-size:29px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hazard"></div>
+    <h1>DW735 Price Tracker <span class="y">// Target $650</span></h1>
+    <div class="sub" id="lastCheck">Loading latest check…</div>
+  </header>
+
+  <div class="banner">
+    Buy trigger: <strong id="targetTxt">$650.00</strong> or below on either model, at any retailer.
+    Prices come from a daily automated check that commits fresh data to this site; every page load
+    fetches the latest committed data. A price is shown as current only if it was verified on the run date.
+  </div>
+
+  <div id="alertBanner"></div>
+  <div id="err"></div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="lows" id="lows"></div>
+
+  <div id="sections"></div>
+
+  <footer>
+    <p><b>Verification methodology:</b> a retailer row shows a price only when that price was directly
+    confirmed on the retailer's site on the date shown in its status tag. Prices are never carried
+    forward as current — if a run cannot confirm a price, the row is tagged "Not yet verified" until
+    the next successful check. "Price hidden — MAP policy" means the retailer suppresses the price
+    until checkout per manufacturer minimum-advertised-price rules.</p>
+    <p><b>History:</b> every verified price is appended to a rolling log retained for 5 years, and the
+    historical lows above are computed from that log on each page load.</p>
+  </footer>
+</div>
+
+<script>
+const fmt = n => n==null ? '—' : '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dfmt = n => (n>=0?'+':'−')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function load(){
+  try{
+    const bust = 'v='+Date.now();
+    const [pRes,hRes] = await Promise.all([
+      fetch('data/prices.json?'+bust,{cache:'no-store'}),
+      fetch('data/history.json?'+bust,{cache:'no-store'})
+    ]);
+    if(!pRes.ok||!hRes.ok) throw new Error('HTTP '+pRes.status+'/'+hRes.status);
+    render(await pRes.json(), await hRes.json());
+  }catch(e){
+    const el=document.getElementById('err');
+    el.style.display='block';
+    el.textContent='Could not load price data ('+e.message+'). The data files may not have been committed yet, or the fetch was blocked. Reload to retry.';
+  }
+}
+
+function render(data,hist){
+  const target=data.target;
+  document.getElementById('targetTxt').textContent=fmt(target);
+  document.getElementById('lastCheck').innerHTML='Last automated check: <b>'+esc(data.last_check)+'</b> · loaded '+new Date().toLocaleString();
+
+  const models=Object.entries(data.models);
+  let retailerCount=0, anyHit=false, hitLines=[];
+  const lowest={};
+
+  for(const [id,m] of models){
+    retailerCount+=m.retailers.length;
+    const verified=m.retailers.filter(r=>r.status==='verified'&&r.price!=null);
+    lowest[id]=verified.length?verified.reduce((a,b)=>a.price<=b.price?a:b):null;
+    for(const r of verified) if(r.price<=target){anyHit=true;hitLines.push(esc(id)+' at '+esc(r.retailer)+' — '+fmt(r.price));}
+  }
+
+  if(anyHit){
+    const ab=document.getElementById('alertBanner');
+    ab.style.display='block';
+    ab.innerHTML='<b>TARGET HIT:</b> '+hitLines.join(' · ');
+  }
+
+  // Summary cards
+  const cards=[];
+  cards.push(card('Alert target',fmt(target),'either model, any retailer',false,true));
+  for(const [id,m] of models){
+    const lo=lowest[id];
+    if(lo){
+      const d=lo.price-target;
+      cards.push(card('Lowest verified '+esc(id),fmt(lo.price),esc(lo.retailer)+' · '+dfmt(d)+' vs target',d<=0,false));
+    }else{
+      cards.push(card('Lowest verified '+esc(id),'—','no verified price this run',false,false));
+    }
+  }
+  cards.push(card('Retailers checked',String(retailerCount),models.map(([id,m])=>m.retailers.length+' '+esc(id)).join(' · '),false,false));
+  document.getElementById('cards').innerHTML=cards.join('');
+
+  // Historical lows from 5-year rolling log
+  const lows={};
+  for(const e of (hist.entries||[])){
+    if(e.price==null) continue;
+    if(!lows[e.model]||e.price<lows[e.model].price) lows[e.model]=e;
+  }
+  const span=histSpan(hist.entries||[]);
+  const lowRows=models.map(([id])=>{
+    const l=lows[id];
+    return '<div class="row"><span class="m">'+esc(id)+'</span><span class="p">'+
+      (l?('<b>'+fmt(l.price)+'</b> · '+esc(l.retailer)+' · '+esc(l.date)):'no history yet')+'</span></div>';
+  }).join('');
+  document.getElementById('lows').innerHTML=
+    '<h2>Historical lows · '+span+'</h2>'+lowRows;
+
+  // Model tables
+  const maxOver=Math.max(1,...models.flatMap(([,m])=>m.retailers.filter(r=>r.price!=null).map(r=>r.price-target)));
+  document.getElementById('sections').innerHTML=models.map(([id,m])=>{
+    const rows=[...m.retailers].sort((a,b)=>(a.price??Infinity)-(b.price??Infinity)).map(r=>{
+      const hasP=r.price!=null;
+      const d=hasP?r.price-target:null;
+      const tag=r.status==='verified'
+        ?'<span class="tag ok">VERIFIED<span class="dt">'+esc(r.verified_date||'')+'</span></span>'
+        :r.status==='map_hidden'
+          ?'<span class="tag map">MAP HIDDEN</span>'
+          :'<span class="tag no">NOT VERIFIED</span>';
+      const gapW=hasP?Math.max(2,Math.min(100,(d/maxOver)*100)):0;
+      return '<div class="r">'+
+        '<div class="name"><a href="'+esc(r.url||'#')+'" target="_blank" rel="noopener">'+esc(r.retailer)+'</a>'+
+          (r.note?'<span class="note">'+esc(r.note)+'</span>':'')+'</div>'+
+        '<div class="price'+(hasP?'':' na')+'">'+fmt(r.price)+'</div>'+
+        '<div class="delta'+(hasP?(d<=0?' hit':''):' na')+'">'+(hasP?dfmt(d):'—')+'</div>'+
+        '<div class="status">'+tag+'</div>'+
+        (hasP?'<div class="gap"><i class="'+(d<=0?'hit':'')+'" style="width:'+(d<=0?100:gapW)+'%"></i></div>':'')+
+      '</div>';
+    }).join('');
+    return '<section><h2>'+esc(m.label)+'</h2><div class="desc">'+esc(m.description)+'</div>'+
+      '<div class="thead"><span>Retailer</span><span style="text-align:right">Price</span><span style="text-align:right">Δ $650</span><span style="text-align:right">Status</span></div>'+
+      rows+'</section>';
+  }).join('');
+}
+
+function card(k,v,d,hit,accent){
+  return '<div class="card"><div class="k">'+k+'</div><div class="v'+(accent?' y':'')+'">'+v+'</div><div class="d'+(hit?' hit':'')+'">'+d+'</div></div>';
+}
+function histSpan(entries){
+  if(!entries.length) return 'tracking since today';
+  const dates=entries.map(e=>e.date).sort();
+  return dates[0]+' → '+dates[dates.length-1];
+}
+load();
+</script>
+</body>
+</html>

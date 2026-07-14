@@ -1,0 +1,57 @@
+name: Apply price-check run
+
+on:
+  # Fires when the external automation (e.g., Claude scheduled task) commits
+  # runs/incoming.json via the GitHub contents API.
+  push:
+    paths:
+      - "runs/incoming.json"
+  # Manual trigger: GitHub mobile app / web -> Actions -> Run workflow.
+  workflow_dispatch:
+  # Daily slot, off the top of the hour (GitHub docs: schedule events are
+  # delayed/dropped under load at high-traffic times). Only does work if a
+  # scraper is implemented in scripts/check_prices.py or incoming.json exists.
+  schedule:
+    - cron: "17 11 * * *"   # 11:17 UTC = 06:17 America/Chicago (CDT)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-data
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # OPTIONAL Option A: implement direct scraping/API checks here to
+      # produce runs/incoming.json. Left unimplemented by default — several
+      # tracked retailers (Amazon, Home Depot, Ace) aggressively block
+      # datacenter-IP scrapers, so an external checker committing
+      # runs/incoming.json (Option B) is the more reliable path.
+      # - name: Check prices
+      #   run: python3 scripts/check_prices.py > runs/incoming.json
+
+      - name: Apply incoming run
+        id: apply
+        run: |
+          if [ -f runs/incoming.json ]; then
+            python3 scripts/apply_run.py runs/incoming.json
+            rm runs/incoming.json
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No runs/incoming.json — nothing to apply."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit updated data
+        if: steps.apply.outputs.changed == 'true'
+        run: |
+          git config user.name "price-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/prices.json data/history.json runs/incoming.json
+          git commit -m "Price data: $(date -u +%F)"
+          git push

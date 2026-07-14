@@ -1,0 +1,11 @@
+{
+  "retention_years": 5,
+  "entries": [
+    { "date": "2026-07-14", "model": "DW735X", "retailer": "Home Depot", "price": 699.0 },
+    { "date": "2026-07-14", "model": "DW735X", "retailer": "Rockler", "price": 749.0, "note": "Bundle with mobile stand — different SKU" },
+    { "date": "2026-07-14", "model": "DW735X", "retailer": "Ace Hardware", "price": 859.0 },
+    { "date": "2026-07-14", "model": "DW735X", "retailer": "Toolup", "price": 859.0 },
+    { "date": "2026-07-14", "model": "DW735X", "retailer": "MSC Direct", "price": 1049.91 },
+    { "date": "2026-07-14", "model": "DW735R", "retailer": "CPO Outlets", "price": 707.99 }
+  ]
+}
