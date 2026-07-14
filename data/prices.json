@@ -6,26 +6,124 @@
       "label": "DW735X (New)",
       "description": "13\" planer + infeed/outfeed tables + extra knives",
       "retailers": [
-        { "retailer": "Home Depot", "price": 699.0, "status": "verified", "verified_date": "2026-07-14", "url": "https://www.homedepot.com", "note": null },
-        { "retailer": "Rockler", "price": 749.0, "status": "verified", "verified_date": "2026-07-14", "url": "https://www.rockler.com", "note": "Bundle with mobile stand — different SKU" },
-        { "retailer": "Ace Hardware", "price": 859.0, "status": "verified", "verified_date": "2026-07-14", "url": "https://www.acehardware.com", "note": null },
-        { "retailer": "Toolup", "price": 859.0, "status": "verified", "verified_date": "2026-07-14", "url": "https://www.toolup.com", "note": null },
-        { "retailer": "MSC Direct", "price": 1049.91, "status": "verified", "verified_date": "2026-07-14", "url": "https://www.mscdirect.com", "note": null },
-        { "retailer": "Acme Tools", "price": null, "status": "map_hidden", "verified_date": "2026-07-14", "url": "https://www.acmetools.com", "note": "Price hidden until cart — MAP policy" },
-        { "retailer": "Amazon", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.amazon.com", "note": null },
-        { "retailer": "Northern Tool", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.northerntool.com", "note": null },
-        { "retailer": "Fastenal", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.fastenal.com", "note": null },
-        { "retailer": "Grizzly", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.grizzly.com", "note": null },
-        { "retailer": "Max Tool", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.maxtool.com", "note": null }
+        {
+          "retailer": "Home Depot",
+          "price": 699.0,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://www.homedepot.com/p/DEWALT-15-Amp-Corded-13-in-Heavy-Duty-2-Speed-Bench-Planer-with-3-Knives-In-Feed-Table-and-Out-Feed-Table-DW735X/203054755",
+          "note": null
+        },
+        {
+          "retailer": "Rockler",
+          "price": 749.0,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://www.rockler.com/dewalt-dw735x13-in-2-speed-planer-includes-knives-table-and-stand-bdl",
+          "note": "Bundle with mobile stand \u00e2\u20ac\u201d different SKU"
+        },
+        {
+          "retailer": "Ace Hardware",
+          "price": 859.0,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://www.acehardware.com/departments/tools/power-tools/planers-and-joiners/2007533",
+          "note": null
+        },
+        {
+          "retailer": "Toolup",
+          "price": 859.0,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://toolup.com/products/dewalt-dw735x-13-three-knife-two-speed-thickness-planer-1",
+          "note": null
+        },
+        {
+          "retailer": "MSC Direct",
+          "price": 1049.91,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://www.mscdirect.com/product/details/45364783",
+          "note": null
+        },
+        {
+          "retailer": "Acme Tools",
+          "price": 859.0,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://www.acmetools.com/dewalt-thickness-planer-13in-2-speed-3-knife-kit-with-tables-and-replacement-knives-dw735x/885911177801.html",
+          "note": null
+        },
+        {
+          "retailer": "Amazon",
+          "price": 699.0,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://www.amazon.com/DEWALT-DW735X-Two-Speed-Thickness-Package/dp/B003OX9KME",
+          "note": null
+        },
+        {
+          "retailer": "Northern Tool",
+          "price": 859.0,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://www.northerntool.com/products/dewalt-thickness-benchtop-planer-13in-3-knife-2-speed-15-amp-model-dw735x-50305",
+          "note": null
+        },
+        {
+          "retailer": "Fastenal",
+          "price": 1272.4,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://www.fastenal.com/product/details/91164016",
+          "note": null
+        },
+        {
+          "retailer": "Grizzly",
+          "price": 859.0,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://www.grizzly.com/products/dewalt-13-planer-with-3-knives-and-2-speeds/t22222",
+          "note": null
+        },
+        {
+          "retailer": "Max Tool",
+          "price": 859.0,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://www.maxtool.com/products/dewalt-dw735x-13-inch-two-speed-woodworking-thickness-planer-tables-knives",
+          "note": null
+        }
       ]
     },
     "DW735R": {
       "label": "DW735R (Factory Reconditioned)",
       "description": "13\" planer, factory reconditioned",
       "retailers": [
-        { "retailer": "CPO Outlets", "price": 707.99, "status": "verified", "verified_date": "2026-07-14", "url": "https://www.cpooutlets.com", "note": null },
-        { "retailer": "Amazon (Renewed)", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.amazon.com", "note": null },
-        { "retailer": "eBay (Certified Refurbished)", "price": null, "status": "not_verified", "verified_date": null, "url": "https://www.ebay.com", "note": null }
+        {
+          "retailer": "CPO Outlets",
+          "price": 707.99,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://www.cpooutlets.com/factory-reconditioned-dewalt-dw735r-13-in.-two-speed-thickness-planer/dewrdw735r.html",
+          "note": null
+        },
+        {
+          "retailer": "Amazon (Renewed)",
+          "price": 740.95,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://www.amazon.com/Factory-Reconditioned-DEWALT-DW735R-Heavy-Duty-Benchtop/dp/B0008G342C",
+          "note": null
+        },
+        {
+          "retailer": "eBay (Certified Refurbished)",
+          "price": 698.86,
+          "status": "verified",
+          "verified_date": "2026-07-14",
+          "url": "https://www.ebay.com/itm/285919073112",
+          "note": null
+        }
       ]
     }
   }
